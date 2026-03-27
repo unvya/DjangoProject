@@ -15,8 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+<<<<<<< HEAD
 from django.urls import path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+=======
+from django.urls import path, include
+from blog import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path ("", views.home, name='home'),
+    path("posts/", include("posts.urls")), 
+    path('create/', views.create, name='create'),  # 새 글 작성 페이지 URL
+
+>>>>>>> ed90ea9 (3-1 세션 완료)
 ]
